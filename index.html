@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Under Maintenance</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a2e; 
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            padding: 20px; 
+        }
+
+        .container {
+            background-color: #16213e;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            width: 100%;
+            max-width: 700px; 
+        }
+
+        /* ID #site-name ditambahkan di sini untuk JavaScript */
+        #site-name {
+            color: #4ecca3; 
+            font-size: 3.5em;
+            margin: 0 0 10px 0;
+            letter-spacing: 2px;
+            word-wrap: break-word; 
+        }
+
+        h2 {
+            font-size: 1.8em;
+            font-weight: 400;
+            margin-bottom: 25px;
+            color: #e94560; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p {
+            font-size: 1.1em;
+            color: #a0a0a0;
+            margin-bottom: 35px;
+            line-height: 1.5;
+        }
+
+        #countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap; 
+        }
+
+        .time-box {
+            background-color: #0f3460;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            min-width: 90px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            flex: 1 1 auto; 
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #4ecca3;
+            margin-bottom: 5px;
+        }
+
+        .finished-message {
+            font-size: 2em;
+            color: #4ecca3;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px; 
+            }
+
+            #site-name {
+                font-size: 2.2em; 
+            }
+
+            h2 {
+                font-size: 1.3em;
+            }
+
+            p {
+                font-size: 1em;
+                margin-bottom: 25px;
+            }
+
+            #countdown {
+                gap: 10px; 
+            }
+
+            .time-box {
+                padding: 12px 10px;
+                min-width: calc(50% - 10px); 
+                font-size: 0.9em;
+            }
+
+            .time-box span {
+                font-size: 2em; 
+            }
+
+            .finished-message {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Menambahkan ID site-name. Jika dibuka offline di laptop, akan menampilkan trynis-dev -->
+        <h1 id="site-name">trynis-dev</h1>
+        <h2>Under Maintenance</h2>
+        <p>Sistem kami sedang dalam tahap pembaruan. Silakan kembali lagi dalam:</p>
+        
+        <div id="countdown">
+            <div class="time-box"><span id="days">00</span> Hari</div>
+            <div class="time-box"><span id="hours">00</span> Jam</div>
+            <div class="time-box"><span id="minutes">00</span> Menit</div>
+            <div class="time-box"><span id="seconds">00</span> Detik</div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // SCRIPT OTOMATIS GANTI NAMA WEBSITE
+        // ==========================================
+        // Mengambil nama domain dari URL (contoh: www.tokosaya.com)
+        const domainName = window.location.hostname;
+        
+        // Jika file di-hosting dan memiliki domain, ganti teks h1
+        // Jika dibuka langsung dari file lokal komputer, tetap pakai nama default
+        if (domainName !== "") {
+            document.getElementById("site-name").innerText = domainName;
+            document.title = domainName + " - Under Maintenance"; // Otomatis ganti judul tab browser juga
+        }
+
+        // ==========================================
+        // SCRIPT HITUNG MUNDUR
+        // ==========================================
+        const targetDate = new Date("June 1, 2026 12:00:00").getTime();
+
+        const countdownInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById("countdown").innerHTML = "<div class='finished-message'>Maintenance Telah Selesai!</div>";
+                document.querySelector("p").style.display = "none";
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
